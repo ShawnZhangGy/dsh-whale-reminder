@@ -238,7 +238,12 @@ internal static class Program
             {
                 clickAction = ReadClickAction(reply);
             }
-            Log("click action=" + clickAction + " window=" + (FindHarnessWindow() != IntPtr.Zero ? "found" : "missing"));
+            // Say whether the report actually landed. Without this the line
+            // reads "action=raise" even when every POST was refused, because
+            // "raise" is also the fallback value — which made a rejected route
+            // look exactly like a successful click while chasing a broken one.
+            Log("click action=" + clickAction + " report=" + (reply == null ? "failed" : "ok")
+                + " window=" + (FindHarnessWindow() != IntPtr.Zero ? "found" : "missing"));
 
             IntPtr window = FindHarnessWindow();
             if (window != IntPtr.Zero)
